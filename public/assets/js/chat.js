@@ -16,7 +16,7 @@
   const company = {
     phones: ['0707 512 7282', '0911 474 1712'],
     email: 'info@lnkimperial.net',
-    address: 'Block 3, Jeje Bus Stop, beside Total Gas Station, Ife-Ibadan Express Road, Alakia, Ibadan, Oyo State',
+    address: 'Block 3, Jeje Bus Stop, beside Total Gas Station, Ife-Ibadan Express Road, Alakia, Ibadan, Oyo State (a few minutes from Ibadan Airport)',
   };
   const wa = text => `https://wa.me/${(window.LNK && window.LNK.waNumber) || (CFG.whatsappNumber || '2347075127282').replace(/\D/g, '')}?text=${encodeURIComponent(text || 'Hello LNK Imperial Logistics Ltd. I have a question about your services.')}`;
   let vehicles = [];
@@ -69,7 +69,7 @@
 
   const INTENTS = [
     { id: 'greet', k: ['hello', 'hi', 'hey', 'good morning', 'good afternoon', 'good evening', 'how far', 'howdy', 'sup'], strong: true,
-      a: () => ({ text: 'Hello! 👋 Welcome to LNK Imperial Logistics. I can help with vehicle hire, freight trucking, car detailing and supply chain services. What do you need today?', chips: ['Hire a vehicle', 'Prices', 'Freight quote', 'Car detailing', 'Location'] }) },
+      a: () => ({ text: 'Hello! 👋 Welcome to LNK Imperial Logistics. I can help with vehicle hire, car sales, car detailing and supply chain services. What do you need today?', chips: ['Hire a vehicle', 'Prices', 'Buy a car', 'Car detailing', 'Location'] }) },
     { id: 'track', strong: true, k: ['track', 'tracking', 'my booking', 'booking status', 'status of my', 'has my payment', 'is my payment', 'confirmed yet', 'when is my pickup', 'pickup time', 'return time', 'how many hours left', 'time left'],
       a: () => ({ text: 'You can check your booking anytime on <strong>Track my booking</strong>. Enter your booking reference (e.g. LNK-261224-AB12C) and the phone number you booked with to see your payment status, pickup time, time left on your hire and your receipt.', actions: [A.page('track/index.html', 'Track my booking')] }) },
     { id: 'thanks', k: ['thank', 'thanks', 'thank you', 'ok thanks', 'appreciate'], strong: true,
@@ -87,9 +87,9 @@
         }
         const priced = vehicles.filter(v => v.price_amount);
         const list = priced.length ? `Current listed prices:<br>${priced.map(v => `• ${esc(v.name)} — ${esc(fmtPrice(v))}`).join('<br>')}<br><br>` : '';
-        if (routes.length && !named) { const cs = classSummary(); return { ...cs, text: `${cs.text}<br><br>Freight, detailing and luxury vehicles are quoted per request.` }; }
+        if (routes.length && !named) { const cs = classSummary(); return { ...cs, text: `${cs.text}<br><br>Cars for sale, detailing and luxury vehicles are quoted per request.` }; }
         const sed = '';
-        return { text: `${sed}${list}For other vehicles, freight and detailing, prices depend on the service, dates, route or load, so we quote each request. Send a quick request (it takes about a minute) or message us, and we’ll reply with an exact price.`, actions: [A.book(null, 'Get a quote'), A.wa('Ask on WhatsApp', 'Hello LNK Imperial Logistics Ltd. Please can I get a price for...')] };
+        return { text: `${sed}${list}For other vehicles, cars for sale and detailing, prices depend on the car, service, dates or route, so we quote each request. Send a quick request (it takes about a minute) or message us, and we’ll reply with an exact price.`, actions: [A.book(null, 'Get a quote'), A.wa('Ask on WhatsApp', 'Hello LNK Imperial Logistics Ltd. Please can I get a price for...')] };
       } },
     { id: 'routes', k: ['price list', 'sedan', 'camry', 'avalon', 'elantra', 'sonata', 'accord', 'civic', 'mini suv', 'rav4', 'venza', 'crv', 'cr-v', 'tucson', 'santa fe', 'highlander', 'prado', 'gx460', 'lexus', 'sorento', 'space bus', 'sienna', 'odyssey', 'carnival', 'per trip', 'trip to', 'from ibadan', 'route', 'routes'],
       a: (q = '') => {
@@ -105,15 +105,15 @@
 },
     { id: 'driver', k: ['driver', 'chauffeur', 'self drive', 'self-drive', 'with driver', 'without driver'],
       a: () => ({ text: 'Yes, tell us in your request whether you need a driver. We’ll confirm whether a driver can be provided for your dates, along with the price.', actions: [A.book('vehicle-hiring', 'Request with a driver')] }) },
-    { id: 'freight', k: ['freight', 'truck', 'trucks', 'haulage', 'goods', 'cargo', 'load', 'deliver', 'delivery', 'transport goods', 'move goods', 'trailer', 'container', 'logistics', 'shipping', 'tons', 'tonnes'],
-      a: () => ({ text: 'We arrange freight trucking for goods and cargo. Share your collection point, destination, what you’re moving and your preferred date, and we’ll come back with suitable arrangements and pricing.', actions: [A.book('freight-logistics', 'Get a freight quote'), A.page('freight-logistics/index.html', 'Freight details')] }) },
+    { id: 'sales', w: 2.5, k: ['buy', 'buy a car', 'buying', 'purchase', 'for sale', 'sale', 'sales', 'car sales', 'sell', 'selling', 'tokunbo', 'brand new', 'nigerian used', 'foreign used', 'used car', 'dealer', 'own a car', 'my own car'],
+      a: () => ({ text: 'Yes, we sell cars! 🚗 Tell us the car you want (make, model, year and condition: brand new, Tokunbo or Nigerian used) and your budget, and our team will share available options and prices. You can see the car before you pay.', actions: [A.book('car-sales', 'Tell us the car you want'), A.page('car-sales/index.html', 'Car sales'), A.wa('Ask on WhatsApp', 'Hello LNK Imperial Logistics Ltd. I would like to buy a car. Please let me know the cars you have available and their prices.')] }) },
     { id: 'detailing', k: ['detail', 'detailing', 'wash', 'washing', 'clean', 'cleaning', 'polish', 'interior', 'exterior', 'vacuum', 'car care', 'wax'],
       a: () => ({ text: 'Our car detailing covers interior cleaning, exterior cleaning, full detailing, and presentation/maintenance cleans. Choose a service and preferred date and we’ll confirm your appointment and price.', actions: [A.book('car-detailing', 'Book detailing'), A.page('car-detailing/index.html', 'Detailing services')] }) },
-    { id: 'supply', k: ['supply chain', 'supply', 'warehouse', 'distribution', 'business logistics', 'corporate', 'company', 'contract', 'staff bus', 'staff transport', 'monthly'],
+    { id: 'supply', k: ['supply chain', 'supply', 'warehouse', 'distribution', 'business logistics', 'freight', 'truck', 'trucks', 'haulage', 'goods', 'cargo', 'move goods', 'logistics', 'corporate', 'company', 'contract', 'staff bus', 'staff transport', 'monthly'],
       a: () => ({ text: 'For businesses, we support transportation coordination and goods movement as part of your supply chain, plus corporate and staff transport. Share an outline and our team will follow up.', actions: [A.book('supply-chain', 'Start a business enquiry'), A.page('supply-chain/index.html', 'Supply chain services')] }) },
     { id: 'book', k: ['book', 'booking', 'reserve', 'reservation', 'how do i book', 'how to book', 'order', 'request'],
       a: () => ({ text: 'Booking is simple:<br>1. Choose a service<br>2. Fill the short form (about a minute)<br>3. Get a booking reference instantly<br>4. Our team confirms availability and price with you.', actions: [A.book(null, 'Book a service'), A.wa('Book on WhatsApp', 'Hello LNK Imperial Logistics Ltd. I would like to make a booking.')] }) },
-    { id: 'location', k: ['where', 'location', 'address', 'office', 'located', 'direction', 'directions', 'map', 'alakia', 'ibadan', 'find you', 'visit'],
+    { id: 'location', k: ['where', 'location', 'address', 'office', 'located', 'direction', 'directions', 'map', 'alakia', 'ibadan', 'airport', 'find you', 'visit'],
       a: () => ({ text: `We’re at <strong>${esc(company.address)}</strong>.`, actions: [{ label: 'Open in Google Maps', href: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Jeje Bus Stop, Ife-Ibadan Express Road, Alakia, Ibadan'), ext: true }, A.page('contact/index.html', 'Contact page')] }) },
     { id: 'contact', k: ['contact', 'phone', 'number', 'call', 'email', 'mail', 'whatsapp', 'reach', 'human', 'person', 'agent', 'customer care', 'customer service', 'talk to', 'speak to', 'representative'],
       a: () => ({ text: `You can reach our team on:<br>📞 ${company.phones.join(' or ')}<br>✉️ ${esc(company.email)}<br>💬 WhatsApp, which is usually the fastest way.<br>You can also follow us on Facebook, Instagram and TikTok.`, actions: [A.wa('Chat on WhatsApp'), A.call(), { label: 'Instagram', href: 'https://www.instagram.com/lnk_imperiallogistics', ext: true }, { label: 'TikTok', href: 'https://www.tiktok.com/@lnkimperial.logis', ext: true }, { label: 'Facebook', href: 'https://www.facebook.com/share/1G5R4eoVVA/', ext: true }] }) },
@@ -125,7 +125,7 @@
       a: () => {
         const st = (window.LNK && window.LNK.settings) || {};
         const bank = st.bank_name || BANK.bank, num = st.bank_account_number || BANK.number, name = st.bank_account_name || BANK.name;
-        return { text: `<strong>Vehicle hire is paid by bank transfer:</strong><br>${esc(bank)} · <strong>${esc(num)}</strong><br>${esc(name)}<br><br>Book first so you get a booking reference, then use the reference as the transfer description. Once we confirm your payment, we email you that your car is booked.<br><br>For freight, detailing and supply chain, we agree the price with you before you pay.`, actions: [A.book('vehicle-hiring', 'Book a car'), A.wa('Send receipt on WhatsApp', 'Hello LNK Imperial Logistics Ltd. I have paid for my booking. My reference is: ')] };
+        return { text: `<strong>Vehicle hire is paid by bank transfer:</strong><br>${esc(bank)} · <strong>${esc(num)}</strong><br>${esc(name)}<br><br>Book first so you get a booking reference, then use the reference as the transfer description. Once we confirm your payment, we email you that your car is booked.<br><br>For car sales, detailing and supply chain, we agree the price with you before you pay.`, actions: [A.book('vehicle-hiring', 'Book a car'), A.wa('Send receipt on WhatsApp', 'Hello LNK Imperial Logistics Ltd. I have paid for my booking. My reference is: ')] };
       } },
     { id: 'area', k: ['lagos', 'abuja', 'port harcourt', 'interstate', 'outside ibadan', 'nationwide', 'other states', 'travel to', 'cover', 'coverage', 'areas', 'state'],
       a: () => ({ text: 'Trips and deliveries outside Ibadan are confirmed per request. Share your pickup point and destination and we’ll tell you what we can arrange.', actions: [A.book(null, 'Check my route'), A.wa('Ask on WhatsApp')] }) },
@@ -136,9 +136,9 @@
     { id: 'change', k: ['cancel', 'change', 'reschedule', 'modify', 'my booking', 'reference', 'status', 'track'],
       a: () => ({ text: 'To change, cancel or check a request, message our team with your booking reference (it starts with LNK-).', actions: [A.wa('Message with my reference', 'Hello LNK Imperial Logistics Ltd. My booking reference is LNK-')] }) },
     { id: 'services', w: 0.7, k: ['service', 'services', 'what do you do', 'offer', 'help me', 'what can you do'],
-      a: () => ({ text: 'LNK Imperial Logistics offers:<br>🚗 Vehicle hiring<br>🚚 Freight trucking<br>✨ Car detailing<br>📦 Supply chain services<br><br>Which would you like?', chips: ['Hire a vehicle', 'Freight quote', 'Car detailing', 'Supply chain'] }) },
+      a: () => ({ text: 'LNK Imperial Logistics offers:<br>🚗 Vehicle hiring<br>🏷️ Car sales<br>✨ Car detailing<br>📦 Supply chain services<br><br>Which would you like?', chips: ['Hire a vehicle', 'Buy a car', 'Car detailing', 'Supply chain'] }) },
   ];
-  const CHIP_MAP = { 'sedan prices': 'routes', 'mini suv prices': 'routes', 'suv prices': 'routes', 'space bus prices': 'routes', 'prices': 'price', 'hire a vehicle': 'vehicles', 'freight quote': 'freight', 'car detailing': 'detailing', 'supply chain': 'supply', prices: 'price', location: 'location', 'book a service': 'book', 'talk to a person': 'contact' };
+  const CHIP_MAP = { 'sedan prices': 'routes', 'mini suv prices': 'routes', 'suv prices': 'routes', 'space bus prices': 'routes', 'prices': 'price', 'hire a vehicle': 'vehicles', 'buy a car': 'sales', 'car detailing': 'detailing', 'supply chain': 'supply', prices: 'price', location: 'location', 'book a service': 'book', 'talk to a person': 'contact' };
 
   function norm(s) { return ` ${String(s).toLowerCase().replace(/[^\p{L}\p{N}\s/₦-]/gu, ' ').replace(/\s+/g, ' ')} `; }
   function match(text) {
@@ -153,7 +153,7 @@
     }
     // Destination questions ("how much to Akure?", "Lagos island price") -> that route's price
     const hit = findRoute(t);
-    const otherService = best && ['freight', 'supply', 'detailing', 'location', 'contact'].includes(best.id) && bestScore >= 1;
+    const otherService = best && ['sales', 'supply', 'detailing', 'location', 'contact'].includes(best.id) && bestScore >= 1;
     if (hit && !otherService && (/price|cost|how much|rate|charge|fare|hire|car|sedan|suv|bus|go to|going|travel|trip|transport|ride| to /.test(t) || bestScore < 2)) {
       const cls = findClass(t);
       const rs = hit.filter(r => !cls || r.cls.toLowerCase() === cls);
@@ -201,7 +201,7 @@
   root.className = 'lnk-chat';
   root.innerHTML = `
     <button class="chat-launch" type="button" aria-label="Open chat assistant" aria-expanded="false" aria-controls="lnk-chat-panel">${ICON_CHAT}<span class="chat-launch__x">${ICON_X}</span></button>
-    <div class="chat-teaser" hidden><button type="button" class="chat-teaser__x" aria-label="Dismiss">×</button>Hi! 👋 Need a car, a truck or a car wash? <strong>Ask me anything.</strong></div>
+    <div class="chat-teaser" hidden><button type="button" class="chat-teaser__x" aria-label="Dismiss">×</button>Hi! 👋 Want to hire or buy a car, or need a car wash? <strong>Ask me anything.</strong></div>
     <section class="chat-panel" id="lnk-chat-panel" role="dialog" aria-label="LNK chat assistant" hidden>
       <header class="chat-head"><img src="${logo}" alt="" width="30" height="35"><div><strong>LNK Assistant</strong><small><i></i> Online · replies instantly</small></div><button type="button" class="chat-close" aria-label="Close chat">${ICON_X}</button></header>
       <div class="chat-log" aria-live="polite"></div>

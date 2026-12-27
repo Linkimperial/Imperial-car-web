@@ -24,7 +24,8 @@ export const company = {
     city: 'Ibadan',
     state: 'Oyo State',
     country: 'Nigeria',
-    full: 'Block 3, Jeje Bus Stop, Beside Total Gas Station, Ife-Ibadan Express Road, Alakia, Ibadan, Oyo State, Nigeria.',
+    landmark: 'A few minutes from Ibadan Airport',
+    full: 'Block 3, Jeje Bus Stop, Beside Total Gas Station, Ife-Ibadan Express Road, Alakia, Ibadan, Oyo State, Nigeria (a few minutes from Ibadan Airport).',
   },
 };
 
@@ -40,10 +41,8 @@ export const media = {
   heroFallback: '/assets/img/services/hiring-bmw',
   heroVideoIds: [30820452, 3111479], // Pexels video IDs recommended for the hero (see README)
   intro: '/assets/img/services/executive-lincoln', // client-supplied: executive saloon outside hotel
-  freight: '/assets/img/services/freight-truck', // client-supplied: truck at sunset
-  freight2: '/assets/img/services/freight-highway',
-  freight3: '/assets/img/services/freight-highway', // client-supplied
-  freight4: '/assets/img/services/freight-highway', // client-supplied
+  sales: '/assets/img/services/executive-lincoln', // car sales (illustrative until the company sends photos of cars for sale)
+  sales2: '/assets/img/services/brand-flyer', // client-supplied flyer: car hiring, car sales, logistics, detailing
   hiring: '/assets/img/services/hiring-bmw', // client-supplied: luxury saloon at night
   hiring2: '/assets/img/services/luxury-bentley',
   hiring3: 36377055,           // minivan leather seating
@@ -58,7 +57,7 @@ export const media = {
   supply3: '/assets/img/services/supply-dock-2', // client-supplied
   supply4: '/assets/img/services/supply-dock-2',
   about: '/assets/img/services/executive-lincoln',
-  services: '/assets/img/services/freight-highway',
+  services: '/assets/img/services/luxury-bentley',
   fleetHero: '/assets/img/services/luxury-bentley', // client-supplied
   contact: '/assets/img/services/hiring-bmw',
   book: '/assets/img/fleet/family',
@@ -71,10 +70,10 @@ export const media = {
 
 export const services = [
   {
-    slug: 'freight-logistics', key: 'freight', short: 'Freight Trucking', title: 'Freight and Logistics', icon: 'truck',
-    img: media.freight,
-    card: 'Road freight arrangements for goods and cargo, planned around your collection point, destination and schedule.',
-    alt: 'White articulated truck travelling on a highway at sunset',
+    slug: 'car-sales', key: 'sales', short: 'Car Sales', title: 'Car Sales', icon: 'tag',
+    img: media.sales,
+    card: 'Tell us the car you want and your budget, and we help you find, inspect and buy the right vehicle.',
+    alt: 'Black executive saloon car parked outside a modern building at night',
   },
   {
     slug: 'vehicle-hiring', key: 'hiring', short: 'Vehicle Hiring', title: 'Vehicle Hiring', icon: 'car',
@@ -133,7 +132,6 @@ export const gallery = [
   { id: '/assets/img/services/hiring-bmw', cat: 'luxury', alt: 'Black luxury saloon car on a city road at night', w: 1432, h: 1160 },
   { id: '/assets/img/services/luxury-bentley', cat: 'luxury', alt: 'Dark luxury SUV driving on a highway at sunset', w: 1596, h: 1062 },
   { id: '/assets/img/services/executive-lincoln', cat: 'luxury', alt: 'Black executive saloon parked outside a modern hotel at night', w: 1256, h: 1030 },
-  { id: '/assets/img/services/freight-truck', cat: 'freight', alt: 'White articulated truck on a highway at sunset', w: 1444, h: 1228 },
   { id: '/assets/img/services/detailing-team', cat: 'detailing', alt: 'Two detailers cleaning and polishing a white luxury car', w: 1842, h: 1192 },
   { id: '/assets/img/services/detailing-foam', cat: 'detailing', alt: 'Black sports car covered in cleaning foam in a detailing studio', w: 2000, h: 1107 },
   { id: '/assets/img/fleet/rav4', cat: 'transport', alt: 'White Toyota RAV4 SUV parked outside a modern glass building', w: 1600, h: 1050 },
@@ -142,7 +140,7 @@ export const gallery = [
   { id: '/assets/img/fleet/family', cat: 'transport', alt: 'White Toyota Sienna minivan on a coastal road at sunset', w: 1600, h: 1050 },
   { id: '/assets/img/services/detailing-gwagon', cat: 'detailing', alt: 'Black luxury SUV being pressure-washed in a detailing bay', w: 934, h: 1204 },
   { id: '/assets/img/fleet/commercial-bus', cat: 'commercial', alt: 'Two white high-roof passenger buses parked side by side', w: 1600, h: 1050 },
-  { id: '/assets/img/services/freight-highway', cat: 'freight', alt: 'White curtain-sider truck on a highway under a blue sky', w: 2000, h: 974 },
+  { id: '/assets/img/services/freight-highway', cat: 'logistics', alt: 'White curtain-sider truck on a highway under a blue sky', w: 2000, h: 974 },
   { id: '/assets/img/services/detailing-seat', cat: 'interiors', alt: 'Gloved detailer vacuuming a cream leather car seat', w: 1684, h: 992 },
   { id: '/assets/img/services/supply-dock-2', cat: 'logistics', alt: 'Palletised goods at a warehouse loading dock', w: 1614, h: 1076 },
   { id: '/assets/img/services/detailing-exterior', cat: 'detailing', alt: 'Detailer pressure-washing a foam-covered black SUV', w: 2000, h: 1127 },
@@ -153,7 +151,7 @@ export const gallery = [
 ];
 
 export const galleryCats = [
-  ['all', 'All'], ['luxury', 'Luxury & SUVs'], ['transport', 'Transportation'], ['freight', 'Freight trucks'], ['commercial', 'Commercial'],
+  ['all', 'All'], ['luxury', 'Luxury & SUVs'], ['transport', 'Transportation'], ['commercial', 'Commercial'],
   ['detailing', 'Detailing & washing'], ['interiors', 'Interiors'], ['logistics', 'Logistics operations'],
 ];
 
@@ -161,7 +159,7 @@ export const galleryCats = [
 export const waMessages = {
   general: 'Hello LNK Imperial Logistics Ltd. I would like to enquire about your services. Please provide more information about your available options and pricing.',
   hiring: 'Hello LNK Imperial Logistics Ltd. I would like to enquire about hiring a vehicle. Please share the available vehicle options, pricing and requirements.',
-  freight: 'Hello LNK Imperial Logistics Ltd. I would like to enquire about freight trucking for my goods. Please let me know what details you need to provide a quote.',
+  sales: 'Hello LNK Imperial Logistics Ltd. I would like to buy a car. Please let me know the cars you have available and their prices.',
   detailing: 'Hello LNK Imperial Logistics Ltd. I would like to book or enquire about car detailing. Please share your available detailing options and pricing.',
   supply: 'Hello LNK Imperial Logistics Ltd. I would like to discuss supply chain and logistics support for my business. Please let me know how we can proceed.',
 };

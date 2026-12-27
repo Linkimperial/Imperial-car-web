@@ -7,7 +7,7 @@ const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fmtDate = d => d ? new Date(d).toLocaleString('en-NG', { dateStyle: 'medium', timeStyle: 'short' }) : '';
 const naira = kobo => kobo ? `₦${(kobo / 100).toLocaleString('en-NG', { minimumFractionDigits: 2 })}` : '—';
-const SERVICES = { 'vehicle-hiring': 'Vehicle Hiring', 'freight-logistics': 'Freight', 'car-detailing': 'Car Detailing', 'supply-chain': 'Supply Chain', general: 'General' };
+const SERVICES = { 'vehicle-hiring': 'Vehicle Hiring', 'car-sales': 'Car Sales', 'freight-logistics': 'Freight', 'car-detailing': 'Car Detailing', 'supply-chain': 'Supply Chain', general: 'General' };
 const BOOKING_STATUSES = [['new', 'New Request'], ['under_review', 'Under Review'], ['confirmed', 'Confirmed'], ['on_hire', 'On Hire'], ['completed', 'Completed'], ['cancelled', 'Cancelled']];
 const CLASS_NAMES = { 'sedan': 'Sedan', 'mini-suv': 'Mini SUV', 'suv': 'SUV', 'space-bus': 'Space Bus', 'bentley-bentayga': 'Bentley Bentayga', 'foton-bus': 'Foton Bus', 'not-sure': 'Not sure yet' };
 const clsName = c => CLASS_NAMES[c] || c || '—';
@@ -224,7 +224,7 @@ async function openBooking(reference) {
   if (b.receipt_path) { try { const { data: su } = await sb.storage.from('payment-receipts').createSignedUrl(b.receipt_path, 900); proofUrl = (su && su.signedUrl) || ''; } catch (e) { /* receipt link unavailable */ } }
   const rows = [
     ['Service', SERVICES[b.service_type]], ['Customer', b.full_name], ['Phone', b.phone], ['Email', b.email], ['Preferred response', b.response_method],
-    ['Vehicle category', b.vehicle_category], ['Company', b.company_name], ['Requirement', b.enquiry_category], ['Detailing service', b.detailing_package], ['Vehicle', b.vehicle_details],
+    ['Vehicle category', b.vehicle_category], ['Company', b.company_name], [b.service_type === 'car-sales' ? 'Condition' : 'Requirement', b.enquiry_category], ['Detailing service', b.detailing_package], [b.service_type === 'car-sales' ? 'Car wanted' : 'Vehicle', b.vehicle_details],
     ['Pickup / collection', b.pickup_location], ['Destination', b.destination], ['Goods', b.goods_description],
     ['Preferred date', b.preferred_date], ['Preferred time', b.preferred_time], ['Return date', b.return_date], ['Passengers', b.passengers], ['Driver required', b.driver_required],
     ['Customer notes', b.notes], ['Submitted from', b.source_page], ['Received', fmtDate(b.created_at)], ['Payment status', PAY_LABELS[b.payment_status] || b.payment_status.replace(/_/g, ' ')],
@@ -585,7 +585,7 @@ function priceForm(r = {}) {
 }
 
 // ---------------------------------------------------------------- Gallery
-const GCATS = [['luxury', 'Luxury & SUVs'], ['transport', 'Transportation'], ['freight', 'Freight trucks'], ['commercial', 'Commercial'], ['detailing', 'Detailing & washing'], ['interiors', 'Interiors'], ['logistics', 'Logistics operations']];
+const GCATS = [['luxury', 'Luxury & SUVs'], ['transport', 'Transportation'], ['commercial', 'Commercial'], ['detailing', 'Detailing & washing'], ['interiors', 'Interiors'], ['logistics', 'Logistics operations']];
 TABS.gallery = async panel => {
   const { data, error } = await sb.from('gallery_images').select('*').order('sort_order').order('created_at', { ascending: false });
   if (error) throw error;
@@ -662,7 +662,7 @@ function testimonialForm(t = {}) {
 }
 
 // ---------------------------------------------------------------- Website content
-const CONTENT_LABELS = { home: 'Homepage', about: 'About page', services: 'Services page', freight: 'Freight page', hiring: 'Vehicle hiring page', detailing: 'Car detailing page', supply: 'Supply chain page', footer: 'Footer' };
+const CONTENT_LABELS = { home: 'Homepage', about: 'About page', services: 'Services page', sales: 'Car sales page', hiring: 'Vehicle hiring page', detailing: 'Car detailing page', supply: 'Supply chain page', footer: 'Footer' };
 TABS.content = async panel => {
   const defaults = await fetch('../assets/data/content-defaults.json').then(r => r.json());
   const { data, error } = await sb.from('site_content').select('key, value, updated_at');

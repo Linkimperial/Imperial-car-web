@@ -1256,3 +1256,15 @@ body.has-chat .wa-float { bottom: 92px; }
 .track-banner { background: #F3F6FF; border-radius: 12px; padding: 12px 14px; font-size: .92rem; margin: 6px 0 14px; } .track-banner.bad { background: #FDE7E7; color: #A12626; }
 .track-actions { margin-top: 14px; }
 @media (max-width: 560px) { .track-steps { grid-template-columns: repeat(5, 1fr); font-size: .66rem; } .track-steps li { font-size: .64rem; } .track-rows div { grid-template-columns: 105px 1fr; } }
+
+/* Car sales: popular choices */
+.sales-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 8px; }
+.sales-card { display: block; background: #fff; border-radius: 14px; overflow: hidden; border: 1px solid rgba(7, 26, 53, .08); color: var(--navy, #071A35); text-decoration: none; transition: transform .25s, box-shadow .25s; }
+.sales-card img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
+.sales-card span { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px 16px; }
+.sales-card strong { font-size: 1.05rem; }
+.sales-card small { display: inline-flex; align-items: center; gap: 6px; color: #9a7a1c; font-weight: 600; }
+.sales-card small svg { width: 14px; height: 14px; }
+.sales-card:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(7, 26, 53, .12); }
+@media (max-width: 900px) { .sales-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
+@media (max-width: 480px) { .sales-card span { padding: 10px 12px 12px; } .sales-card strong { font-size: .95rem; } }

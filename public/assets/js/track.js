@@ -6,7 +6,7 @@
   const form = $('[data-track-form]'), out = $('[data-track-out]'), msg = $('.track-msg');
   if (!form) return;
   const CLASS = { 'sedan': 'Sedan', 'mini-suv': 'Mini SUV', 'suv': 'SUV', 'space-bus': 'Space Bus', 'bentley-bentayga': 'Bentley Bentayga', 'foton-bus': 'Foton High-Roof Bus', 'not-sure': 'To be advised' };
-  const SERVICE = { 'vehicle-hiring': 'Vehicle hire', 'freight-logistics': 'Freight trucking', 'car-detailing': 'Car detailing', 'supply-chain': 'Supply chain', 'general': 'General enquiry' };
+  const SERVICE = { 'vehicle-hiring': 'Vehicle hire', 'car-sales': 'Car sales', 'freight-logistics': 'Freight trucking', 'car-detailing': 'Car detailing', 'supply-chain': 'Supply chain', 'general': 'General enquiry' };
   const naira = k => `₦${Math.round(k / 100).toLocaleString('en-NG')}`;
   const lagosAt = (date, time) => new Date(`${date}T${(time || '08:00').slice(0, 5)}:00+01:00`);
   const fmt = d => d.toLocaleString('en-NG', { timeZone: 'Africa/Lagos', weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });

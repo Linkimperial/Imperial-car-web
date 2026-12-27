@@ -541,7 +541,7 @@ insert into public.website_settings (key, value, is_public, description) values
   ('phone_primary', '07075127282', true, 'Primary telephone number'),
   ('phone_secondary', '09114741712', true, 'Secondary telephone number'),
   ('whatsapp_number', '2347075127282', true, 'Primary WhatsApp number in international format without +. Verify it is WhatsApp-enabled.'),
-  ('address', 'Block 3, Jeje Bus Stop, Beside Total Gas Station, Ife-Ibadan Express Road, Alakia, Ibadan, Oyo State, Nigeria.', true, 'Physical business address'),
+  ('address', 'Block 3, Jeje Bus Stop, Beside Total Gas Station, Ife-Ibadan Express Road, Alakia, Ibadan, Oyo State, Nigeria (a few minutes from Ibadan Airport).', true, 'Physical business address'),
   ('email', 'info@lnkimperial.net', true, 'Public business email'),
   ('opening_hours', '', true, 'Opening hours text (leave empty until confirmed)'),
   ('facebook_url', 'https://www.facebook.com/share/1G5R4eoVVA/', true, 'Facebook page URL (https://...)'),

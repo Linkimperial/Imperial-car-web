@@ -19,3 +19,8 @@
   for = "/admin/*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
+
+[[redirects]]
+  from = "/freight-logistics/*"
+  to = "/services/"
+  status = 301
