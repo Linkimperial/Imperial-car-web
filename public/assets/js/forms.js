@@ -8,10 +8,10 @@
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 
   const SERVICE_LABELS = {
-    'vehicle-hiring': 'Vehicle Hiring', 'freight-logistics': 'Freight Trucking & Logistics',
+    'vehicle-hiring': 'Vehicle Hiring', 'car-sales': 'Car Sales', 'freight-logistics': 'Freight Trucking & Logistics',
     'car-detailing': 'Car Detailing', 'supply-chain': 'Supply Chain Services', general: 'General enquiry',
   };
-  const WA_KEY = { 'vehicle-hiring': 'hiring', 'freight-logistics': 'freight', 'car-detailing': 'detailing', 'supply-chain': 'supply', general: 'general' };
+  const WA_KEY = { 'vehicle-hiring': 'hiring', 'car-sales': 'sales', 'freight-logistics': 'general', 'car-detailing': 'detailing', 'supply-chain': 'supply', general: 'general' };
   const PICKUP_LABEL = {
     'vehicle-hiring': 'Pickup location', 'freight-logistics': 'Collection location',
     'car-detailing': 'Vehicle location / preferred service location', 'supply-chain': 'Origin / collection point',
@@ -470,6 +470,7 @@
       // Values carried over from the homepage quick booking bar
       const carry = { name: 'full_name', phone: 'phone', date: 'preferred_date', from: 'pickup_location', dest: 'destination' };
       Object.entries(carry).forEach(([q, field]) => { const v = params.get(q); if (v && form.elements[field] && !form.elements[field].value && !(q === 'dest' && /^hourly$/i.test(v))) form.elements[field].value = v.slice(0, 120); });
+      if (params.get('car') && form.elements.car_wanted && !form.elements.car_wanted.value) form.elements.car_wanted.value = params.get('car').slice(0, 160);
       const pick = form.elements.preferred_date, ret = form.elements.return_date;
       if (pick && ret) pick.addEventListener('change', () => { ret.min = pick.value || today; });
       applyService(form);
@@ -502,6 +503,11 @@
       }
       if (!(quote && quote.hours)) delete data.hire_hours; else data.hire_hours = String(quote.hours);
       delete data.trip;
+      if ((data.service_type || form.dataset.fixedService) === 'car-sales') {
+        data.vehicle_details = data.car_wanted; data.enquiry_category = data.car_condition;
+        if (data.budget) data.notes = [`Budget: ${data.budget}`, data.notes].filter(Boolean).join('\n').slice(0, 2000);
+      }
+      delete data.car_wanted; delete data.car_condition; delete data.budget;
       if (kind !== 'contact') {
         const extra = [data.preferred_model && `Preferred model: ${data.preferred_model}`, data.preferred_colour && `Preferred colour: ${data.preferred_colour}`].filter(Boolean).join(' · ');
         if (extra && (data.service_type || form.dataset.fixedService) === 'vehicle-hiring') data.notes = [extra, data.notes].filter(Boolean).join('\n').slice(0, 2000);

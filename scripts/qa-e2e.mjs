@@ -46,7 +46,7 @@ const configured = readFileSync('/home/claude/lnk/public/assets/js/config.js', '
 psql("delete from bookings where full_name ilike '%QA%' or full_name ilike 'Adaeze%' or full_name ilike 'NoEmail%' or full_name ilike 'Hourly%'; delete from contact_enquiries where full_name ilike '%QA%';");
 const browser = await chromium.launch();
 const ctxOpts = { viewport: { width: 1366, height: 900 } };
-const pages = ['/', '/about/', '/services/', '/fleet/', '/freight-logistics/', '/vehicle-hiring/', '/car-detailing/', '/supply-chain/', '/gallery/', '/contact/', '/book/', '/privacy-policy/', '/terms/'];
+const pages = ['/', '/about/', '/services/', '/fleet/', '/car-sales/', '/vehicle-hiring/', '/car-detailing/', '/supply-chain/', '/gallery/', '/contact/', '/book/', '/privacy-policy/', '/terms/'];
 
 // 1. Every page loads, unique title/description, single h1, no JS errors; collect links
 {
@@ -83,10 +83,10 @@ const pages = ['/', '/about/', '/services/', '/fleet/', '/freight-logistics/', '
   const map = await p.$eval('.map-wrap iframe', f => f.src);
   ok('map embed points at supplied address', /Jeje.*Alakia.*Ibadan/.test(decodeURIComponent(map)), decodeURIComponent(map).slice(0, 110));
   const waPages = {};
-  for (const [path, key] of [['/vehicle-hiring/', 'hiring'], ['/freight-logistics/', 'freight'], ['/car-detailing/', 'detailing'], ['/supply-chain/', 'supply']]) {
+  for (const [path, key] of [['/vehicle-hiring/', 'hiring'], ['/car-sales/', 'sales'], ['/car-detailing/', 'detailing'], ['/supply-chain/', 'supply']]) {
     await p.goto(BASE + path); waPages[key] = await p.$eval(`a[data-wa="${key}"]`, a => decodeURIComponent(a.href));
   }
-  ok('service-specific WhatsApp messages', /hiring a vehicle/.test(waPages.hiring) && /freight/.test(waPages.freight) && /car detailing/.test(waPages.detailing) && /supply chain/.test(waPages.supply));
+  ok('service-specific WhatsApp messages', /hiring a vehicle/.test(waPages.hiring) && /buy a car/.test(waPages.sales) && /car detailing/.test(waPages.detailing) && /supply chain/.test(waPages.supply));
   await ctx.close();
 }
 
@@ -144,11 +144,11 @@ for (const [w, h, label] of [[360, 740, 'small Android'], [390, 844, 'iPhone'], 
   {
     const cctx = await browser.newContext(ctxOpts); const cp = await cctx.newPage();
     await cp.goto(BASE + '/'); await cp.waitForTimeout(800);
-    await cp.evaluate(() => document.querySelector('[data-go="1"]').click()); await cp.waitForTimeout(1800);
+    await cp.evaluate(() => document.querySelector('[data-go="2"]').click()); await cp.waitForTimeout(1800);
     const c = await cp.evaluate(() => { const v = document.querySelector('.scene.is-on video.scene__clip'); return { src: v && v.currentSrc.split('/').pop(), playing: v && !v.paused, card: getComputedStyle(document.querySelector('.scene.is-on .scene__card')).opacity }; });
     await cp.click('[data-cinema-pause]'); await cp.waitForTimeout(300);
     const pz = await cp.evaluate(() => ({ paused: document.querySelector('.scene.is-on video.scene__clip').paused, label: document.querySelector('[data-cinema-pause]').textContent }));
-    ok('scene reel: truck clip plays, service card pops up, Pause stops it', c.src === 'freight.mp4' && c.playing && +c.card > 0.5 && pz.paused && pz.label === 'Play', JSON.stringify({ c, pz }));
+    ok('scene reel: luxury clip plays, service card pops up, Pause stops it', c.src === 'luxury.mp4' && c.playing && +c.card > 0.5 && pz.paused && pz.label === 'Play', JSON.stringify({ c, pz }));
     await cctx.close();
   }
   const rctx = await browser.newContext({ ...ctxOpts, reducedMotion: 'reduce' });
@@ -283,7 +283,7 @@ for (const [w, h, label] of [[360, 740, 'small Android'], [390, 844, 'iPhone'], 
   const vBad = await p.textContent('.verify__res');
   await p.fill('[data-verify] [name=code]', 'k7t9vm'); await p.click('[data-verify] button[type=submit]'); await p.waitForSelector('.verify__res.good');
   await p.click('[data-handover]'); await p.waitForTimeout(700);
-  const onHireNow = await p.evaluate(() => JSON.parse(localStorage.getItem('lnk-admin-demo-v8')).bookings.find(b => b.pickup_code === 'K7T9VM').status);
+  const onHireNow = await p.evaluate(() => JSON.parse(localStorage.getItem('lnk-admin-demo-v9')).bookings.find(b => b.pickup_code === 'K7T9VM').status);
   ok('admin (demo): verify pickup code and hand over the car', /Do not hand over/.test(vBad) && onHireNow === 'on_hire', `${vBad.slice(0, 40)} | ${onHireNow}`);
   await p.click('[data-tab="payments"]'); await p.waitForSelector('[data-csv]');
   const money = await p.textContent('.stat--money b');
@@ -299,11 +299,11 @@ for (const [w, h, label] of [[360, 740, 'small Android'], [390, 844, 'iPhone'], 
   await p.goto(BASE + '/contact/');
   await p.click('.chat-launch'); await p.waitForSelector('.chat-panel:not([hidden])');
   const ask = async q => { const n = await p.$$eval('.chat-msg.bot:not(.chat-typing)', x => x.length); await p.fill('#lnk-chat-input', q); await p.press('#lnk-chat-input', 'Enter'); const t0 = Date.now(); await p.waitForFunction(k => document.querySelectorAll('.chat-msg.bot:not(.chat-typing)').length > k, n); const txt = await p.$$eval('.chat-msg.bot:not(.chat-typing)', x => x[x.length - 1].innerText); return { txt, ms: Date.now() - t0 }; };
-  const r1 = await ask('I need a truck to move goods to Lagos');
+  const r1 = await ask('I want to buy a Toyota Camry, do you sell cars?');
   const r2 = await ask('can I get a driver');
   const r3 = await ask('wetin be una address');
   const fast = [r1, r2, r3].every(r => r.ms < 1500);
-  ok('chat assistant answers instantly and correctly', /freight/i.test(r1.txt) && /driver/i.test(r2.txt) && /Jeje Bus Stop/.test(r3.txt) && fast, `${r1.ms}/${r2.ms}/${r3.ms} ms`);
+  ok('chat assistant answers instantly and correctly', /sell cars/i.test(r1.txt) && /driver/i.test(r2.txt) && /Jeje Bus Stop/.test(r3.txt) && /Ibadan Airport/.test(r3.txt) && fast, `${r1.ms}/${r2.ms}/${r3.ms} ms`);
   const over = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   ok('chat window fits a phone screen', over <= 1);
   await p.keyboard.press('Escape');
@@ -390,10 +390,10 @@ for (const [w, h, label] of [[360, 740, 'small Android'], [390, 844, 'iPhone'], 
   // 6b adaptive fields
   await p.goto(BASE + '/book/');
   const vis = async () => p.$$eval('.field.cond.show', f => f.map(x => x.querySelector('[name]').name));
-  await p.selectOption('[name=service_type]', 'freight-logistics'); const fr = await vis();
+  await p.selectOption('[name=service_type]', 'car-sales'); const fr = await vis();
   await p.selectOption('[name=service_type]', 'car-detailing'); const dt = await vis();
   await p.selectOption('[name=service_type]', 'general'); const gn = await vis();
-  ok('booking form adapts fields to the selected service', fr.includes('goods_description') && !fr.includes('return_date') && dt.includes('detailing_package') && !dt.includes('destination') && gn.length === 0, `freight=[${fr}] detailing=[${dt}]`);
+  ok('booking form adapts fields to the selected service', fr.includes('car_wanted') && fr.includes('car_condition') && !fr.includes('preferred_date') && !fr.includes('return_date') && dt.includes('detailing_package') && !dt.includes('destination') && gn.join() === 'preferred_date', `sales=[${fr}] general=[${gn}] detailing=[${dt}]`);
 
   // 6c successful vehicle booking saved to DB
   await p.goto(BASE + '/book/?service=vehicle-hiring&vehicle=sedan');
@@ -468,15 +468,16 @@ for (const [w, h, label] of [[360, 740, 'small Android'], [390, 844, 'iPhone'], 
   // other services keep the "not yet confirmed" wording, no bank details
   await p.goto(BASE + '/book/?service=car-detailing');
 
-  // 6d freight form on its own page
-  await p.goto(BASE + '/freight-logistics/');
-  await p.fill('[name=full_name]', 'Bola Freight QA'); await p.fill('[name=phone]', '+234 911 474 1712');
-  await p.fill('[name=pickup_location]', 'Ibadan'); await p.fill('[name=destination]', 'Abeokuta');
-  await p.fill('[name=goods_description]', '40 bags of cement'); await p.fill('[name=preferred_date]', iso(1));
+  // 6d car sales enquiry on its own page (popular car card pre-fills the car)
+  await p.goto(BASE + '/car-sales/'); await p.click('.sales-card:nth-child(2)'); await p.waitForTimeout(400);
+  const preCar = await p.inputValue('[name=car_wanted]');
+  await p.fill('[name=full_name]', 'Bola Sales QA'); await p.fill('[name=phone]', '+234 911 474 1712');
+  await p.selectOption('[name=car_condition]', 'Foreign used (Tokunbo)'); await p.selectOption('[name=budget]', '₦10 – 20 million');
   await p.click('form[data-lnk-form] button[type=submit]');
   await p.waitForSelector('.success-panel', { timeout: 8000 });
   const fref = (await p.textContent('.ref-box')).trim();
-  ok('freight enquiry saved from service page', psql(`select service_type from bookings where reference='${fref}'`) === 'freight-logistics', fref);
+  const srow = psql(`select service_type||'|'||vehicle_details||'|'||enquiry_category||'|'||notes||'|'||payment_status from bookings where reference='${fref}'`);
+  ok('car sales enquiry saved: car, condition, budget, no payment step', preCar === 'Toyota Venza' && srow === 'car-sales|Toyota Venza|Foreign used (Tokunbo)|Budget: ₦10 – 20 million|not_required', `${preCar} | ${srow}`);
 
   // 6e detailing + supply chain
   await p.goto(BASE + '/car-detailing/');

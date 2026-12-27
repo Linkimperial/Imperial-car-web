@@ -9,7 +9,7 @@
   const WA_MESSAGES = {
     general: 'Hello LNK Imperial Logistics Ltd. I would like to enquire about your services. Please provide more information about your available options and pricing.',
     hiring: 'Hello LNK Imperial Logistics Ltd. I would like to enquire about hiring a vehicle. Please share the available vehicle options, pricing and requirements.',
-    freight: 'Hello LNK Imperial Logistics Ltd. I would like to enquire about freight trucking for my goods. Please let me know what details you need to provide a quote.',
+    sales: 'Hello LNK Imperial Logistics Ltd. I would like to buy a car. Please let me know the cars you have available and their prices.',
     detailing: 'Hello LNK Imperial Logistics Ltd. I would like to book or enquire about car detailing. Please share your available detailing options and pricing.',
     supply: 'Hello LNK Imperial Logistics Ltd. I would like to discuss supply chain and logistics support for my business. Please let me know how we can proceed.',
   };

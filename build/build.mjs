@@ -45,7 +45,7 @@ function header(path, transparent) {
 <header class="site-header${transparent ? ' is-transparent' : ''}" data-header>
   <div class="container">
     <a class="brand" href="/" aria-label="${company.name} home">
-      <img src="/assets/img/lnk-logo-160.png" alt="${company.name} logo" width="138" height="160">
+      <img src="/assets/img/lnk-logo-160.png" alt="${company.name} logo" width="153" height="160">
       <span class="brand__text"><strong>LNK <i>Imperial</i></strong><span>Logistics Ltd</span></span>
     </a>
     <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav" data-nav-toggle><span></span><span></span><span></span></button>
@@ -61,8 +61,8 @@ function footer() {
   return `<footer class="site-footer">
   <div class="container footer-grid">
     <div class="footer-brand">
-      <img src="/assets/img/lnk-logo-256.png" alt="${company.name} logo" width="221" height="256" loading="lazy">
-      ${cms('footer.about', 'Vehicle hiring, freight trucking, car detailing and supply chain services from Ibadan, Oyo State — helping people and businesses keep moving.')}
+      <img src="/assets/img/lnk-logo-256.png" alt="${company.name} logo" width="245" height="256" loading="lazy">
+      ${cms('footer.about', 'Car sales, vehicle hiring, car detailing and supply chain services from Ibadan, Oyo State — helping people and businesses keep moving.')}
       <div class="socials" data-socials>${company.socials.map(s => `<a href="${s.url}" target="_blank" rel="noopener" aria-label="LNK Imperial Logistics on ${s.label}">${icon[s.key]}</a>`).join('')}</div>
     </div>
     <div>
@@ -104,12 +104,12 @@ function layout({ path, title, description, body, transparent = false, schema = 
   const canonical = SITE_URL ? `${SITE_URL}${path}` : '';
   const og = SITE_URL ? `${SITE_URL}/assets/img/og-image.jpg` : '/assets/img/og-image.jpg';
   const ld = [{
-    '@context': 'https://schema.org', '@type': 'LocalBusiness', name: company.name,
+    '@context': 'https://schema.org', '@type': 'LocalBusiness', name: company.name, legalName: company.logoName,
     image: og, logo: SITE_URL ? `${SITE_URL}/assets/img/lnk-logo-512.png` : undefined, url: SITE_URL || undefined,
     telephone: company.phones.map(p => p.intl),
     email: company.email,
     sameAs: company.socials.map(s => s.url),
-    address: { '@type': 'PostalAddress', streetAddress: company.address.line, addressLocality: company.address.city, addressRegion: company.address.state, addressCountry: 'NG' },
+    address: { '@type': 'PostalAddress', streetAddress: company.address.line, description: company.address.landmark, addressLocality: company.address.city, addressRegion: company.address.state, addressCountry: 'NG' },
     areaServed: 'Ibadan, Oyo State, Nigeria',
     makesOffer: services.map(s => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.short } })),
   }];
@@ -198,7 +198,7 @@ function sideContact(key, label) {
 
 // ---------------------------------------------------------------- Booking / enquiry form
 const SERVICE_OPTIONS = [
-  ['vehicle-hiring', 'Vehicle Hiring'], ['freight-logistics', 'Freight Trucking & Logistics'],
+  ['vehicle-hiring', 'Vehicle Hiring'], ['car-sales', 'Car Sales (buy a car)'],
   ['car-detailing', 'Car Detailing'], ['supply-chain', 'Supply Chain Services'], ['general', 'General transport enquiry'],
 ];
 
@@ -237,11 +237,14 @@ function bookingForm({ service = '', title = 'Request a service', intro = '', an
     field({ name: 'enquiry_category', label: 'Requirement', type: 'select', forS: 'supply-chain', req: 'supply-chain', options: ['Business logistics requirements', 'Transportation coordination', 'Goods movement', 'Supply chain support', 'Corporate service enquiry'] }),
     field({ name: 'detailing_package', label: 'Detailing service', type: 'select', forS: 'car-detailing', req: 'car-detailing', options: ['Interior cleaning', 'Exterior cleaning', 'Full vehicle detailing', 'Presentation / maintenance cleaning', 'Not sure — please advise'] }),
     field({ name: 'vehicle_details', label: 'Your vehicle (make, model, type)', forS: 'car-detailing', req: 'car-detailing', placeholder: 'e.g. Toyota Highlander SUV', attrs: 'maxlength="160"' }),
-    field({ name: 'pickup_location', label: '<span data-label-pickup>Pickup / collection location</span>', forS: 'vehicle-hiring freight-logistics car-detailing supply-chain', req: 'vehicle-hiring freight-logistics car-detailing', attrs: 'maxlength="240"' }),
-    field({ name: 'destination', label: 'Destination', forS: 'vehicle-hiring freight-logistics supply-chain', req: 'freight-logistics', attrs: 'maxlength="240"' }),
-    field({ name: 'goods_description', label: 'Description of goods', type: 'textarea', forS: 'freight-logistics supply-chain', req: 'freight-logistics', full: true, placeholder: 'Type of goods, approximate quantity, weight or size, and any handling needs', attrs: 'style="min-height:96px"' }),
-    field({ name: 'preferred_date', label: '<span data-label-date>Preferred service date</span>', type: 'date', req: 'vehicle-hiring freight-logistics car-detailing supply-chain' }),
-    field({ name: 'preferred_time', label: 'Preferred time', type: 'time', forS: 'vehicle-hiring freight-logistics car-detailing', optional: true }),
+    field({ name: 'car_wanted', label: 'Car you want (make, model, year)', forS: 'car-sales', req: 'car-sales', placeholder: 'e.g. Toyota Camry 2015', attrs: 'maxlength="160"' }),
+    field({ name: 'car_condition', label: 'Condition', type: 'select', forS: 'car-sales', req: 'car-sales', options: ['Brand new', 'Foreign used (Tokunbo)', 'Nigerian used', 'Not sure — please advise'] }),
+    field({ name: 'budget', label: 'Your budget', type: 'select', forS: 'car-sales', optional: true, options: ['Below ₦5 million', '₦5 – 10 million', '₦10 – 20 million', '₦20 – 40 million', 'Above ₦40 million', 'Not sure yet'] }),
+    field({ name: 'pickup_location', label: '<span data-label-pickup>Pickup / collection location</span>', forS: 'vehicle-hiring car-detailing supply-chain', req: 'vehicle-hiring car-detailing', attrs: 'maxlength="240"' }),
+    field({ name: 'destination', label: 'Destination', forS: 'vehicle-hiring supply-chain', attrs: 'maxlength="240"' }),
+    field({ name: 'goods_description', label: 'Description of goods', type: 'textarea', forS: 'supply-chain', full: true, placeholder: 'Type of goods, approximate quantity, weight or size, and any handling needs', attrs: 'style="min-height:96px"' }),
+    field({ name: 'preferred_date', label: '<span data-label-date>Preferred service date</span>', type: 'date', forS: 'vehicle-hiring car-detailing supply-chain general', req: 'vehicle-hiring car-detailing supply-chain' }),
+    field({ name: 'preferred_time', label: 'Preferred time', type: 'time', forS: 'vehicle-hiring car-detailing', optional: true }),
     field({ name: 'return_date', label: 'Return date', type: 'date', forS: 'vehicle-hiring', req: 'vehicle-hiring', hint: 'Must be on or after the pickup date' }),
     field({ name: 'return_time', label: 'Return time', type: 'time', forS: 'vehicle-hiring', optional: true, hint: 'When you will bring the car back (default 6:00 pm)' }),
     field({ name: 'passengers', label: 'Number of passengers', type: 'number', forS: 'vehicle-hiring', optional: true, attrs: 'min="1" max="60" inputmode="numeric"' }),
@@ -281,7 +284,7 @@ function contactForm() {
         field({ name: 'full_name', label: 'Full name', req: 'all', attrs: 'autocomplete="name" maxlength="120"' }),
         field({ name: 'phone', label: 'Phone number', type: 'tel', req: 'all', attrs: 'autocomplete="tel" inputmode="tel" maxlength="20"' }),
         field({ name: 'email', label: 'Email address', type: 'email', req: 'all', attrs: 'autocomplete="email" maxlength="160"' }),
-        field({ name: 'category', label: 'Enquiry category', type: 'select', req: 'all', options: ['Vehicle hiring', 'Freight trucking', 'Car detailing', 'Supply chain services', 'Existing booking', 'Partnership / corporate', 'Other'] }),
+        field({ name: 'category', label: 'Enquiry category', type: 'select', req: 'all', options: ['Vehicle hiring', 'Car sales', 'Car detailing', 'Supply chain services', 'Existing booking', 'Partnership / corporate', 'Other'] }),
         field({ name: 'message', label: 'Message', type: 'textarea', req: 'all', full: true }),
       ].join('').replaceAll('__ID__', fid)}
     </div>
@@ -299,7 +302,7 @@ const pages = {};
 // a bold title that builds word by word and a service card that pops up.
 const cinemaScenes = [
   { video: true, img: '/assets/img/hero-poster', alt: 'Black Range Rover SUV driving along a city road', title: 'Moving People.', sub: 'Vehicle hire across Ibadan and beyond', card: ['Vehicle Hiring', 'From ₦65,000 per trip', '/vehicle-hiring/'], move: 'push', pos: '50% 55%' },
-  { clip: 'freight', img: '/assets/img/services/freight-highway', alt: 'Freight truck on an open highway', title: 'Distance is no limit.', sub: 'Freight trucking across Nigeria', card: ['Freight Trucking', 'Request a quote', '/freight-logistics/'], move: 'pan', pos: '50% 50%' },
+  { img: '/assets/img/services/executive-lincoln', alt: 'Black executive saloon car parked outside a modern building at night', title: 'Drive home your dream car.', sub: 'Car sales: tell us the car you want', card: ['Car Sales', 'Find your next car', '/car-sales/'], move: 'pan', pos: '50% 55%' },
   { clip: 'luxury', img: '/assets/img/services/luxury-bentley', alt: 'Bentley Bentayga luxury SUV on a highway at sunset', title: 'Arrive in style.', sub: 'Luxury vehicles for weddings and VIP movement', card: ['Luxury & Events', 'Bentley Bentayga', '/book/?service=vehicle-hiring&vehicle=bentley-bentayga'], move: 'pull', pos: '50% 60%' },
   { clip: 'detailing', img: '/assets/img/services/detailing-foam', alt: 'Car covered in foam during an exterior wash', title: 'Shine like new.', sub: 'Interior and exterior car detailing', card: ['Car Detailing', 'Book a wash', '/car-detailing/'], move: 'drift', pos: '50% 50%' },
   { clip: 'spacebus', img: '/assets/img/fleet/family', alt: 'White Toyota Sienna minivan on a coastal road', title: 'Room for everyone.', sub: 'Space Bus hire for families and groups', card: ['Space Bus', 'From ₦100,000 per trip', '/vehicle-hiring/#prices'], move: 'push', pos: '45% 55%' },
@@ -325,15 +328,15 @@ function cinema() {
 // HOME --------------------------------------------------------------
 pages['/'] = () => layout({
   path: '/', transparent: true,
-  title: 'LNK Imperial Logistics Ltd | Vehicle Hiring, Freight and Logistics in Ibadan',
-  description: 'Discover vehicle hiring, freight trucking, car detailing and supply chain services from LNK Imperial Logistics Ltd in Ibadan, Nigeria.',
+  title: 'LNK Imperial Logistics Ltd | Vehicle Hiring, Car Sales and Car Detailing in Ibadan',
+  description: 'Car sales, vehicle hiring, car detailing and supply chain services from LNK Imperial Logistics Ltd in Ibadan, Nigeria, a few minutes from Ibadan Airport.',
   body: `
 <section class="hero hero--stage" data-hero>
   <div class="container">
     <div class="hero__content">
       <span class="eyebrow">Premium mobility &amp; logistics · Ibadan</span>
       <h1>Moving People. Connecting Businesses. <em>Delivering Excellence.</em></h1>
-      <p class="hero__lead">Dependable vehicle hiring, freight trucking, car detailing and supply chain solutions that keep people and businesses moving.</p>
+      <p class="hero__lead">Car sales, dependable vehicle hiring, car detailing and supply chain solutions that keep people and businesses moving.</p>
       <div class="btn-row">
         <a class="btn" href="/book/?service=vehicle-hiring">Book a Vehicle ${icon.arrow}</a>
         <a class="btn btn--ghost" href="/services/">Explore Our Services</a>
@@ -345,14 +348,14 @@ pages['/'] = () => layout({
 
 
 
-<div class="ticker" aria-hidden="true"><div class="ticker__track">${[0, 1].map(() => ['Vehicle Hiring', 'Freight Trucking', 'Car Detailing', 'Supply Chain Services', 'Corporate Transport', 'Family & Group Travel', 'Goods Movement', 'Interior & Exterior Detailing'].map(t => `<span>${esc(t)}</span>`).join('')).join('')}</div></div>
+<div class="ticker" aria-hidden="true"><div class="ticker__track">${[0, 1].map(() => ['Vehicle Hiring', 'Car Sales', 'Car Detailing', 'Supply Chain Services', 'Corporate Transport', 'Family & Group Travel', 'Goods Movement', 'Interior & Exterior Detailing'].map(t => `<span>${esc(t)}</span>`).join('')).join('')}</div></div>
 
 <section class="section" id="intro">
   <div class="container split">
     <div class="reveal">
       <span class="eyebrow">01 — Who we are</span>
       <h2>More than transport. <em>A standard.</em></h2>
-      ${cms('home.intro', 'LNK Imperial Logistics Ltd is an Ibadan-based company serving individuals, families and businesses that need reliable transport arrangements. From hiring the right vehicle to moving goods and keeping your car in top condition, we bring these services together under one responsive team.', 'p', 'lead')}
+      ${cms('home.intro', 'LNK Imperial Logistics Ltd is an Ibadan-based company serving individuals, families and businesses that need reliable transport arrangements. From buying or hiring the right vehicle to keeping your car in top condition and moving goods for businesses, we bring these services together under one responsive team.', 'p', 'lead')}
       <div class="btn-row"><a class="btn btn--ghost" href="/about/">Learn More About Us ${icon.arrow}</a></div>
     </div>
     <div class="reveal" data-delay="1">
@@ -389,7 +392,7 @@ pages['/'] = () => layout({
         ['users', 'Customer-focused service', 'We take time to understand each request and shape our arrangements around what you actually need.'],
         ['car', 'Convenient vehicle hiring', 'A clear request process for personal, family and corporate travel, with options discussed before anything is confirmed.'],
         ['sparkle', 'Professional vehicle care', 'Careful interior and exterior detailing that helps your vehicle look and feel its best.'],
-        ['route', 'Coordinated logistics', 'Freight and goods-movement requests planned around your collection point, destination and timing.'],
+        ['tag', 'Help buying a car', 'Tell us the car you want and your budget, and we help you find and inspect the right one.'],
         ['chat', 'Responsive enquiries', 'Reach us by phone, WhatsApp or online form, and choose how you would like us to respond.'],
         ['shield', 'Clear communication', 'Availability, pricing and terms are confirmed with you directly before any service goes ahead.'],
       ].map(([ic, t, d], i) => `<div class="feature reveal" data-delay="${i % 3}"><div class="feature__icon">${icon[ic]}</div><h3>${t}</h3><p>${d}</p></div>`).join('')}
@@ -458,12 +461,12 @@ pages['/'] = () => layout({
     </div>
     <div class="acc acc--plain reveal" data-delay="1">
       ${[
-        ['Is my booking confirmed once I submit the form?', 'You get a booking reference straight away. For vehicle hire, your car is booked once your bank transfer is confirmed, and we email you to say so. For freight, detailing and supply chain, our team contacts you to confirm pricing and arrangements.'],
+        ['Is my booking confirmed once I submit the form?', 'You get a booking reference straight away. For vehicle hire, your car is booked once your bank transfer is confirmed, and we email you to say so. For car sales, detailing and supply chain, our team contacts you to confirm pricing and arrangements.'],
         ['How do I find out the price?', 'Prices depend on the service, vehicle, dates, route or load. Send a request or message us and we will share a quote for your specific requirement.'],
         ['Can I hire a vehicle with a driver?', 'Tell us in your request whether you need a driver. We will confirm whether a driver can be arranged for your dates.'],
-        ['Which areas do you cover for freight?', 'Coverage is confirmed per request. Share your collection point and destination and we will let you know what we can arrange.'],
+        ['Do you sell cars?', 'Yes. Tell us the car you want (make, model, year and condition) and your budget, and our team will share available options and prices. Availability, condition and price are confirmed with you before you pay.'],
         ['How do I pay?', `Vehicle hire is paid by bank transfer to ${company.bank.name}, account ${company.bank.number} (${company.bank.accountName}). Use your booking reference as the transfer description. The account details also show after you book. For other services, payment is arranged after we confirm your quote.`],
-        ['Where are you located?', 'Block 3, Jeje Bus Stop, beside Total Gas Station, Ife-Ibadan Express Road, Alakia, Ibadan, Oyo State.'],
+        ['Where are you located?', 'Block 3, Jeje Bus Stop, beside Total Gas Station, Ife-Ibadan Express Road, Alakia, Ibadan, Oyo State. We are a few minutes from Ibadan Airport.'],
       ].map(([q, a], i) => `<details name="faq"${i === 0 ? ' open' : ''}><summary>${q}</summary><div>${a}</div></details>`).join('')}
     </div>
   </div>
@@ -475,7 +478,7 @@ ${ctaBand({ title: 'Your journey is <em>one message away.</em>', text: 'Get in t
 
 // Animated phone mockup that plays the booking flow (pure HTML/CSS/JS, no video file)
 function phoneDemo() {
-  const svc = [['car', 'Vehicle Hiring', 'Cars, SUVs, buses'], ['truck', 'Freight Trucking', 'Goods & cargo'], ['sparkle', 'Car Detailing', 'Interior & exterior'], ['boxes', 'Supply Chain', 'Business logistics']];
+  const svc = [['car', 'Vehicle Hiring', 'Cars, SUVs, buses'], ['tag', 'Car Sales', 'Buy your next car'], ['sparkle', 'Car Detailing', 'Interior & exterior'], ['boxes', 'Supply Chain', 'Business logistics']];
   return `<div class="phone" data-phone-demo aria-label="Animated example of booking a service on a phone" role="img">
   <div class="phone__frame">
     <div class="phone__notch"></div>
@@ -597,16 +600,16 @@ function galleryButton(g, w = 1000) {
 pages['/about/'] = () => layout({
   path: '/about/',
   title: 'About Us | LNK Imperial Logistics Ltd, Ibadan',
-  description: 'Learn about LNK Imperial Logistics Ltd — an Ibadan company providing vehicle hiring, freight transportation, car detailing and supply chain services.',
-  body: `${pageHero({ eyebrow: 'About Us', title: 'Moving People and Supporting Businesses <em>with Confidence.</em>', text: 'LNK Imperial Logistics Ltd provides vehicle hiring, freight transportation, vehicle detailing and supply chain services designed to support individuals and businesses with their mobility and logistics needs.', imgId: media.about, alt: 'Luxury cars driving through a city tunnel', crumbs: [[null, 'About Us']] })}
+  description: 'Learn about LNK Imperial Logistics Ltd — an Ibadan company providing car sales, vehicle hiring, car detailing and supply chain services.',
+  body: `${pageHero({ eyebrow: 'About Us', title: 'Moving People and Supporting Businesses <em>with Confidence.</em>', text: 'LNK Imperial Logistics Ltd provides car sales, vehicle hiring, vehicle detailing and supply chain services designed to support individuals and businesses with their mobility and logistics needs.', imgId: media.about, alt: 'Luxury cars driving through a city tunnel', crumbs: [[null, 'About Us']] })}
 
 <section class="section">
   <div class="container split">
     <div class="reveal">
       <span class="eyebrow">Who we are</span>
       <h2>An Ibadan company built <em>around movement.</em></h2>
-      ${cms('about.who.1', 'LNK Imperial Logistics Ltd is based along the Ife-Ibadan Express Road in Alakia, Ibadan. We bring together four closely related services — vehicle hiring, freight trucking, car detailing and supply chain support — so customers can deal with one team for many of their transport and vehicle needs.')}
-      ${cms('about.who.2', 'We serve private individuals, families, event organisers, small businesses and corporate organisations. Whether you need a vehicle for a few days, a truck for a consignment of goods, or a thorough clean for your own car, we start by listening to what you need.')}
+      ${cms('about.who.1', 'LNK Imperial Logistics Ltd is based along the Ife-Ibadan Express Road in Alakia, Ibadan, a few minutes from Ibadan Airport. We bring together four closely related services — car sales, vehicle hiring, car detailing and supply chain support — so customers can deal with one team for many of their transport and vehicle needs.')}
+      ${cms('about.who.2', 'We serve private individuals, families, event organisers, small businesses and corporate organisations. Whether you want to buy a car, need a vehicle for a few days, or want a thorough clean for your own car, we start by listening to what you need.')}
     </div>
     <div class="reveal" data-delay="1"><div class="frame frame--tall">${img(media.hiring2, 'Two luxury SUVs parked in an urban setting', { sizes: '(max-width: 980px) 100vw, 50vw' })}</div>${illustrativeNote('Illustrative image.')}</div>
   </div>
@@ -635,7 +638,7 @@ pages['/about/'] = () => layout({
         <li>We respond through the channel you prefer — phone call, WhatsApp or email.</li>
       </ul>
     </div>
-    <div class="reveal" data-delay="1"><div class="frame">${img(media.freight3, 'White curtain-sider truck on a highway', { sizes: '(max-width: 980px) 100vw, 50vw' })}</div>${illustrativeNote('Illustrative image.')}</div>
+    <div class="reveal" data-delay="1"><div class="frame">${img(media.detailing2, 'Two detailers cleaning and polishing a white luxury car', { sizes: '(max-width: 980px) 100vw, 50vw' })}</div>${illustrativeNote('Illustrative image.')}</div>
   </div>
 </section>
 
@@ -657,19 +660,19 @@ pages['/about/'] = () => layout({
     <div class="section-head center reveal"><span class="eyebrow">Why work with us</span><h2>Practical value for <em>people and businesses.</em></h2></div>
     <div class="grid-3">
       ${[
-        ['building', 'One team, several services', 'Arrange transport, goods movement and vehicle care with one company instead of several.'],
+        ['building', 'One team, several services', 'Buy a car, hire a vehicle and keep it clean with one company instead of several.'],
         ['pin', 'Accessible Ibadan location', 'Find us at Jeje Bus Stop, beside Total Gas Station on the Ife-Ibadan Express Road, Alakia.'],
-        ['calendar', 'Flexible arrangements', 'Short or long hire periods, one-off freight movements or recurring business requirements — tell us what you need.'],
+        ['calendar', 'Flexible arrangements', 'Short or long hire periods, a one-off car purchase or recurring business requirements — tell us what you need.'],
       ].map(([ic, t, d], i) => `<div class="feature reveal" data-delay="${i}"><div class="feature__icon">${icon[ic]}</div><h3>${t}</h3><p>${d}</p></div>`).join('')}
     </div>
   </div>
 </section>
-${ctaBand({ title: 'Let’s talk about what you need moved.', text: 'Speak with our team about vehicle hiring, freight, detailing or supply chain support.' })}`,
+${ctaBand({ title: 'Let’s talk about what you need.', text: 'Speak with our team about car sales, vehicle hiring, detailing or supply chain support.' })}`,
 });
 
 // SERVICES OVERVIEW ---------------------------------------------------
 const serviceDetail = {
-  freight: { list: ['Freight transportation enquiries', 'Goods and cargo movement', 'Collection and delivery arrangements', 'Trucking requirements for one-off or repeat loads', 'Business logistics requests'], long: 'Our freight trucking service helps businesses and individuals arrange the movement of goods by road. Tell us what you are moving, where it needs to be collected and where it is going, and we will advise on suitable arrangements, availability and cost.' },
+  sales: { list: ['Saloon cars, SUVs and minivans', 'Brand new and used vehicles', 'Help finding a specific make and model', 'See and inspect the car before you pay', 'Clear pricing and paperwork'], long: 'Looking to buy a car? Tell us the make, model, year and condition you want, and your budget. Our team shares suitable options with prices, and you see the car and ask your questions before you pay.' },
   hiring: { list: ['Personal vehicle hiring enquiries', 'Business and corporate vehicle requirements', 'Family and group transportation', 'Short-term and long-term hiring enquiries', 'Driver arrangements, where available'], long: 'Whether you need a comfortable car for a few days, an executive vehicle for business, or a people-carrier for a family trip, our vehicle hiring service helps you find a suitable option. Requests are reviewed and confirmed by our team.' },
   detailing: { list: ['Interior vehicle cleaning', 'Exterior cleaning', 'Full vehicle detailing', 'Vehicle presentation and maintenance cleaning'], long: 'Our car detailing service brings back the look and feel of your vehicle. From a careful interior clean to a full detail inside and out, we help keep your car presentable, comfortable and well cared for.' },
   supply: { list: ['Business logistics requirements', 'Transportation coordination', 'Goods movement', 'Supply chain support', 'Corporate service enquiries'], long: 'For businesses with ongoing transport needs, our supply chain service focuses on coordinating the movement of goods between the points that matter to you. We discuss your requirements and agree an approach that suits your operations.' },
@@ -677,9 +680,9 @@ const serviceDetail = {
 
 pages['/services/'] = () => layout({
   path: '/services/',
-  title: 'Our Services | Vehicle Hiring, Freight, Car Detailing & Supply Chain | LNK Imperial',
-  description: 'Explore LNK Imperial Logistics Ltd services in Ibadan: freight trucking, vehicle hiring, car detailing and supply chain support. Request a service online.',
-  body: `${pageHero({ eyebrow: 'Our Services', title: 'Transport, logistics and vehicle care — <em>handled properly.</em>', text: 'Four connected services for individuals, families and businesses. Explore each one, then send an enquiry in a few minutes.', imgId: media.services, alt: 'Two luxury SUVs parked side by side', crumbs: [[null, 'Services']] })}
+  title: 'Our Services | Car Sales, Vehicle Hiring, Car Detailing & Supply Chain | LNK Imperial',
+  description: 'Explore LNK Imperial Logistics Ltd services in Ibadan: car sales, vehicle hiring, car detailing and supply chain support. Request a service online.',
+  body: `${pageHero({ eyebrow: 'Our Services', title: 'Transport, logistics and vehicle care — <em>handled properly.</em>', text: 'Four connected services for individuals, families and businesses. Explore each one, then send an enquiry in a few minutes.', imgId: media.services, alt: 'Dark luxury SUV driving on a highway at sunset', crumbs: [[null, 'Services']] })}
 <section class="section" style="padding-top:clamp(30px,4vw,60px)">
   <div class="container">
     ${services.map((s, i) => `<div class="service-block">
@@ -698,41 +701,48 @@ ${ctaBand({ title: 'Not sure which service you need?', text: 'Describe your requ
 });
 
 // SERVICE PAGES -------------------------------------------------------
-pages['/freight-logistics/'] = () => layout({
-  path: '/freight-logistics/',
-  title: 'Freight Trucking & Logistics in Ibadan | LNK Imperial Logistics Ltd',
-  description: 'Request freight trucking and goods transportation from LNK Imperial Logistics Ltd, Ibadan. Share your collection point, destination and goods for a quote.',
-  body: `${pageHero({ eyebrow: 'Freight and Logistics', title: 'Road freight arranged around your goods, <em>route and timing.</em>', text: 'Tell us what needs to move and where. We review each request and come back to you with suitable arrangements and pricing.', imgId: media.freight, alt: 'White articulated truck on a highway at sunset', crumbs: [['/services/', 'Services'], [null, 'Freight and Logistics']] })}
+pages['/car-sales/'] = () => layout({
+  path: '/car-sales/',
+  title: 'Car Sales in Ibadan | Buy a Car | LNK Imperial Logistics Ltd',
+  description: 'Buy your next car with LNK Imperial Logistics Ltd, Ibadan. Tell us the make, model, condition and budget you want, and we share available options and prices.',
+  body: `${pageHero({ eyebrow: 'Car Sales', title: 'Find the right car <em>at the right price.</em>', text: 'Tell us the car you want and your budget. We share suitable options, you inspect the car, and you buy with confidence.', imgId: media.sales, alt: 'Black executive saloon car parked outside a modern building at night', crumbs: [['/services/', 'Services'], [null, 'Car Sales']] })}
 <section class="section">
   <div class="container split" style="align-items:start">
     <div class="reveal">
       <span class="eyebrow">The service</span>
-      <h2>Freight trucking for <em>businesses and individuals.</em></h2>
-      ${cms('freight.intro.1', 'Moving goods by road involves more than a truck. It means understanding the load, agreeing collection and delivery details, and planning around access and timing. Our freight service starts with these details so the arrangement we propose is realistic for your consignment.')}
-      ${cms('freight.intro.2', 'We handle freight enquiries from traders, distributors, manufacturers, contractors and individuals relocating goods. Coverage areas, suitable vehicle sizes and timelines are confirmed per request — we will tell you clearly what we can arrange.')}
+      <h2>Buy your next car <em>with expert help.</em></h2>
+      ${cms('sales.intro.1', 'Buying a car is a big decision. Whether you want a family saloon, an SUV, a minivan or an executive car, we start by understanding what you need: the make and model, the year range, the condition and your budget.')}
+      ${cms('sales.intro.2', 'Availability, condition and prices change, so we confirm every option with you directly. You see the car, ask your questions and only go ahead when you are satisfied.')}
       <div class="offer-list" style="margin-top:30px">
-        ${[['boxes', 'Goods and cargo movement', 'General goods, stock and materials moved by road.'], ['route', 'Collection and delivery', 'Pickup and drop-off points agreed in advance.'], ['truck', 'Trucking requirements', 'Vehicle type matched to your load where available.'], ['building', 'Business logistics', 'Repeat or scheduled movements for businesses.']].map(([ic, t, d]) => `<div class="offer"><div class="offer__icon">${icon[ic]}</div><div><h3>${t}</h3><p>${d}</p></div></div>`).join('')}
+        ${[['car', 'Cars, SUVs and minivans', 'Saloon cars, SUVs, space buses and more.'], ['search', 'We find the car you want', 'Tell us the exact make and model, and we look for it.'], ['shield', 'Inspect before you pay', 'See and check the car before any payment.'], ['key', 'Clear pricing and handover', 'Price, paperwork and handover agreed upfront.']].map(([ic, t, d]) => `<div class="offer"><div class="offer__icon">${icon[ic]}</div><div><h3>${t}</h3><p>${d}</p></div></div>`).join('')}
       </div>
     </div>
-    ${sideContact('freight', 'freight')}
+    ${sideContact('sales', 'car purchase')}
+  </div>
+</section>
+<section class="section section--light">
+  <div class="container">
+    <div class="section-head reveal"><span class="eyebrow">Popular choices</span><h2>Cars our customers <em>ask about.</em></h2><p class="lead">Ask us about availability, condition and current prices for any of these, or any other car you have in mind.</p></div>
+    <div class="sales-grid">${[['toyota-camry', 'Toyota Camry'], ['toyota-venza', 'Toyota Venza'], ['honda-accord', 'Honda Accord'], ['toyota-sienna', 'Toyota Sienna'], ['hyundai-santa-fe', 'Hyundai Santa Fe'], ['toyota-avalon', 'Toyota Avalon']].map(([f, n], i) => `<a class="sales-card reveal" data-delay="${i % 3}" href="?car=${encodeURIComponent(n)}#enquiry"><img src="/assets/img/models/${f}-640.jpg" alt="${n}" loading="lazy" decoding="async" width="640" height="420"><span><strong>${n}</strong><small>Ask about this car ${icon.arrow}</small></span></a>`).join('')}</div>
+    ${illustrativeNote('Illustrative images. Available cars and prices are confirmed by our team.')}
   </div>
 </section>
 <section class="section section--navy">
   <div class="container">
-    <div class="section-head reveal"><span class="eyebrow">Enquiry process</span><h2>From enquiry <em>to delivery.</em></h2></div>
-    <div class="steps">${[['Share the details', 'Collection point, destination, goods and your preferred date.'], ['We review', 'We assess the load and check what can be arranged.'], ['Quote and confirmation', 'We contact you with pricing and arrangement details.'], ['Movement', 'Your goods move according to the agreed plan.']].map(([t, d], i) => `<div class="step reveal" data-delay="${i}"><div class="step__num">0${i + 1}</div><h3>${t}</h3><p>${d}</p></div>`).join('')}</div>
+    <div class="section-head reveal"><span class="eyebrow">How it works</span><h2>From enquiry <em>to your new car.</em></h2></div>
+    <div class="steps">${[['Tell us what you want', 'Make, model, year, condition and your budget.'], ['We share options', 'We check what is available that matches, with prices.'], ['Inspect the car', 'See it, check it and ask your questions.'], ['Buy with confidence', 'Agree the price, pay and drive your car home.']].map(([t, d], i) => `<div class="step reveal" data-delay="${i}"><div class="step__num">0${i + 1}</div><h3>${t}</h3><p>${d}</p></div>`).join('')}</div>
   </div>
 </section>
 <section class="section section--light">
   <div class="container split" style="align-items:start">
     <div class="reveal">
-      <span class="eyebrow">Logistics enquiry</span>
-      <h2>Request a <em>freight quote.</em></h2>
-      <p class="lead">The more detail you share about your goods, the more accurately we can advise.</p>
-      <div class="notice">${icon.info}<span>Coverage, vehicle capacity and delivery timelines depend on each consignment and are confirmed by our team before any movement is agreed.</span></div>
-      <div style="margin-top:30px">${img(media.freight4, 'White curtain-sider truck on a highway', { sizes: '(max-width: 980px) 100vw, 45vw' }).replace('<img', '<img style="border-radius:14px;aspect-ratio:4/3;object-fit:cover"')}${illustrativeNote('Illustrative image.')}</div>
+      <span class="eyebrow">Car enquiry</span>
+      <h2>Tell us the car <em>you want.</em></h2>
+      <p class="lead">The more detail you share, the better we can match you with the right car.</p>
+      <div class="notice">${icon.info}<span>Availability, condition and prices are confirmed by our team before you pay. Visit our office at ${esc(company.address.line)}, Ibadan, a few minutes from Ibadan Airport.</span></div>
+      <div style="margin-top:30px"><img src="/assets/img/services/brand-flyer-640.jpg" alt="LNK Imperial Logistics flyer: car hiring, car sales, logistics and car detailing" loading="lazy" decoding="async" width="640" height="633" style="border-radius:14px;width:100%;height:auto"></div>
     </div>
-    <div class="reveal" data-delay="1">${bookingForm({ service: 'freight-logistics', title: 'Freight enquiry', intro: 'Fields marked * are required.' })}</div>
+    <div class="reveal" data-delay="1">${bookingForm({ service: 'car-sales', title: 'Car purchase enquiry', intro: 'Fields marked * are required.' })}</div>
   </div>
 </section>`,
 });
@@ -873,9 +883,9 @@ ${ctaBand({ title: 'Need help choosing a vehicle?', text: 'Tell us your passenge
 // GALLERY -------------------------------------------------------------
 pages['/gallery/'] = () => layout({
   path: '/gallery/',
-  title: 'Gallery | Vehicles, Freight & Car Detailing | LNK Imperial Logistics Ltd',
-  description: 'A visual gallery of vehicles, freight trucks, car detailing and logistics from LNK Imperial Logistics Ltd, Ibadan.',
-  body: `${pageHero({ eyebrow: 'Gallery', title: 'Vehicles, freight and vehicle care <em>in pictures.</em>', text: 'A visual overview of the kinds of vehicles and services we work with.', imgId: media.gallery, alt: 'White SUV on a scenic road', crumbs: [[null, 'Gallery']] })}
+  title: 'Gallery | Vehicles & Car Detailing | LNK Imperial Logistics Ltd',
+  description: 'A visual gallery of vehicles, car detailing and logistics from LNK Imperial Logistics Ltd, Ibadan.',
+  body: `${pageHero({ eyebrow: 'Gallery', title: 'Vehicles and vehicle care <em>in pictures.</em>', text: 'A visual overview of the kinds of vehicles and services we work with.', imgId: media.gallery, alt: 'White SUV on a scenic road', crumbs: [[null, 'Gallery']] })}
 <section class="section">
   <div class="container">
     <div class="filters">
@@ -925,8 +935,8 @@ pages['/contact/'] = () => layout({
 // BOOK ----------------------------------------------------------------
 pages['/book/'] = () => layout({
   path: '/book/',
-  title: 'Book a Service | Vehicle Hire, Freight & Detailing Requests | LNK Imperial',
-  description: 'Send a booking request to LNK Imperial Logistics Ltd for vehicle hiring, freight trucking, car detailing or supply chain services. Get a booking reference instantly.',
+  title: 'Book a Service | Vehicle Hire, Car Sales & Detailing Requests | LNK Imperial',
+  description: 'Send a booking request to LNK Imperial Logistics Ltd for vehicle hiring, car sales, car detailing or supply chain services. Get a booking reference instantly.',
   body: `${pageHero({ eyebrow: 'Book a Service', title: 'Send a <em>booking request.</em>', text: 'Choose a service and share your details. You will receive a booking reference, and our team will confirm availability, pricing and arrangements with you.', imgId: media.book, alt: 'White minivan at an airport drop-off zone', crumbs: [[null, 'Book a Service']] })}
 <section class="section section--light">
   <div class="container split split--book" style="align-items:start">
@@ -1003,7 +1013,7 @@ pages['/privacy-policy/'] = () => layout({
   body: `${pageHero({ eyebrow: 'Legal', title: 'Privacy Policy', imgId: media.legal, alt: '', crumbs: [[null, 'Privacy Policy']] })}
 <section class="section"><div class="container prose">
 <p><em>This policy is a template prepared for the company’s website and should be reviewed by the company (and, where appropriate, a legal adviser) before publication, including against the Nigeria Data Protection Act 2023.</em></p>
-<h2>1. Who we are</h2><p>${company.name} (“we”, “us”) provides vehicle hiring, freight trucking, car detailing and supply chain services from ${esc(company.address.full)} You can contact us on ${company.phones[0].local} or ${company.phones[1].local}, or by email at ${company.email}.</p>
+<h2>1. Who we are</h2><p>${company.name} (“we”, “us”) provides car sales, vehicle hiring, car detailing and supply chain services from ${esc(company.address.full)} You can contact us on ${company.phones[0].local} or ${company.phones[1].local}, or by email at ${company.email}.</p>
 <h2>2. Information we collect</h2><p>When you submit a booking request or enquiry, we collect the information you provide, which may include:</p>
 <ul><li>your name, phone number and (optionally) email address;</li><li>service details such as pickup or collection location, destination, dates and times, vehicle category, passenger numbers, description of goods and vehicle details;</li><li>any additional instructions or messages you choose to send; and</li><li>your preferred method of response.</li></ul>
 <p>Our website hosting and database providers may also process basic technical information (such as IP address and browser type) to operate and secure the service.</p>
@@ -1024,13 +1034,13 @@ pages['/terms/'] = () => layout({
   description: 'Terms and conditions for using the LNK Imperial Logistics Ltd website and submitting booking requests and enquiries.',
   body: `${pageHero({ eyebrow: 'Legal', title: 'Terms and Conditions', imgId: media.legal, alt: '', crumbs: [[null, 'Terms and Conditions']] })}
 <section class="section"><div class="container prose">
-<p><em>These terms are a template for website use and booking requests. The company should review them, and add its own service-specific hire, freight and detailing terms, before publication.</em></p>
+<p><em>These terms are a template for website use and booking requests. The company should review them, and add its own service-specific hire, sales and detailing terms, before publication.</em></p>
 <h2>1. About these terms</h2><p>These terms apply to your use of the ${company.name} website and to booking requests and enquiries submitted through it.</p>
 <h2>2. Booking requests are not confirmed reservations</h2><p>Submitting a booking request or enquiry does not create a confirmed booking or contract. A booking is only confirmed when our team has contacted you and agreed availability, pricing and arrangements with you directly.</p>
-<h2>3. Pricing and payment</h2><p>Vehicle hire prices on this website are guide prices per trip from Ibadan. The final price depends on the exact pickup point, timing and requirements. Vehicle hire is paid by bank transfer to the account shown on the website and in your booking email, using your booking reference as the transfer description. A vehicle booking is confirmed only after we have confirmed receipt of your payment and emailed you. Prices for freight, detailing and supply chain services are quoted per request, and payment terms are agreed with you before the service goes ahead.</p>
+<h2>3. Pricing and payment</h2><p>Vehicle hire prices on this website are guide prices per trip from Ibadan. The final price depends on the exact pickup point, timing and requirements. Vehicle hire is paid by bank transfer to the account shown on the website and in your booking email, using your booking reference as the transfer description. A vehicle booking is confirmed only after we have confirmed receipt of your payment and emailed you. Car sale prices, and prices for detailing and supply chain services, are quoted per request, and payment terms are agreed with you before the service goes ahead.</p>
 <h2>4. Accuracy of information</h2><p>You agree to provide accurate and complete information in your requests, including contact details, locations, dates and descriptions of goods or vehicles.</p>
 <h2>5. Images and descriptions</h2><p>Some photographs on this website are licensed illustrative images and do not depict vehicles, staff or operations of ${company.name}. Vehicle categories describe general types of vehicle; specific vehicles, features and capacities are confirmed on request.</p>
-<h2>6. Freight and goods</h2><p>Acceptance of any freight movement is subject to review of the goods, route and timing. Prohibited, hazardous or illegal goods will not be accepted. Specific freight terms will be agreed in writing for confirmed movements.</p>
+<h2>6. Car sales</h2><p>Cars offered for sale are subject to availability. The price, condition and documents of a vehicle are confirmed with you before any payment. Specific terms of sale will be agreed with each buyer.</p>
 <h2>7. Vehicle hire</h2><p>Hire arrangements, including eligibility, documentation, driver provision, deposits and conditions of use, are confirmed with you before a hire is agreed.</p>
 <h2>8. Website use</h2><p>You must not misuse this website, attempt to gain unauthorised access to it or its systems, or submit false or malicious requests.</p>
 <h2>9. Liability</h2><p>Information on this website is provided for general guidance. To the extent permitted by law, we are not liable for losses arising from reliance on website content alone.</p>

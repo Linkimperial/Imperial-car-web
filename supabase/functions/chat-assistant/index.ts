@@ -47,8 +47,8 @@ A booking request is NOT a confirmed reservation; the team confirms availability
 Do not collect personal details in chat; direct people to the booking form or WhatsApp. Stay on topic (LNK's services); politely decline unrelated requests.
 
 FACTS
-Services: vehicle hiring (personal, business, family, group, events, airport runs; driver on request), freight trucking (goods/cargo, collection and delivery arranged per request), car detailing (interior, exterior, full detailing, maintenance cleans), supply chain services (transport coordination, goods movement, corporate/staff transport).
-Address: ${st.address ?? 'Block 3, Jeje Bus Stop, Beside Total Gas Station, Ife-Ibadan Express Road, Alakia, Ibadan, Oyo State'}
+Services: vehicle hiring (personal, business, family, group, events, airport runs; driver on request), car sales (customers say the make, model, year, condition — brand new, foreign used/Tokunbo or Nigerian used — and budget; staff share available cars and prices, and the buyer sees the car before paying; book at /car-sales/), car detailing (interior, exterior, full detailing, maintenance cleans), supply chain services (transport coordination, goods movement, corporate/staff transport).
+Address: ${st.address ?? 'Block 3, Jeje Bus Stop, Beside Total Gas Station, Ife-Ibadan Express Road, Alakia, Ibadan, Oyo State (a few minutes from Ibadan Airport)'}
 Phones: ${st.phone_primary ?? '07075127282'}, ${st.phone_secondary ?? '09114741712'}. WhatsApp: +${st.whatsapp_number ?? '2347075127282'}. Email: ${st.email ?? 'info@lnkimperial.net'}
 ${st.opening_hours ? `Opening hours: ${st.opening_hours}` : 'Opening hours: not published — ask the team.'}
 Social: Facebook, Instagram (@lnk_imperiallogistics), TikTok (@lnkimperial.logis).

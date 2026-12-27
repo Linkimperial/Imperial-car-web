@@ -185,14 +185,6 @@
       "image": "/assets/img/services/executive-lincoln.jpg"
     },
     {
-      "id": "/assets/img/services/freight-truck",
-      "cat": "freight",
-      "alt": "White articulated truck on a highway at sunset",
-      "w": 1444,
-      "h": 1228,
-      "image": "/assets/img/services/freight-truck.jpg"
-    },
-    {
       "id": "/assets/img/services/detailing-team",
       "cat": "detailing",
       "alt": "Two detailers cleaning and polishing a white luxury car",
@@ -258,7 +250,7 @@
     },
     {
       "id": "/assets/img/services/freight-highway",
-      "cat": "freight",
+      "cat": "logistics",
       "alt": "White curtain-sider truck on a highway under a blue sky",
       "w": 2000,
       "h": 974,
@@ -323,9 +315,9 @@
   ],
   "services": [
     {
-      "slug": "freight-logistics",
-      "title": "Freight and Logistics",
-      "short": "Freight Trucking"
+      "slug": "car-sales",
+      "title": "Car Sales",
+      "short": "Car Sales"
     },
     {
       "slug": "vehicle-hiring",
